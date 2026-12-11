@@ -5,9 +5,22 @@ description = "Instrument an AI agent so its traces are usable by MEGA Loop, and
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Proprietary" }
+# Exact, down to what these bring in: `trace-check` is installed from a commit of this repository,
+# and that commit should install the same thing every time. Nothing else installs this package.
 dependencies = [
-    "pydantic>=2.6",
-    "httpx>=0.27",
+    "annotated-types==0.8.0",
+    "anyio==4.14.2",
+    "certifi==2026.7.22",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "idna==3.18",
+    "opentelemetry-proto==1.46.1",
+    "protobuf==7.37.0",
+    "pydantic==2.13.4",
+    "pydantic-core==2.46.4",
+    "typing-extensions==4.16.0",
+    "typing-inspection==0.4.2",
 ]
 
 [project.optional-dependencies]
@@ -19,9 +32,10 @@ dev = [
 
 [project.scripts]
 validate-traces = "trace_validator.cli:main"
+trace-check = "trace_validator.trace_check:main"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
